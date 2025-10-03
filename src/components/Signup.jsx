@@ -1,25 +1,28 @@
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import { tr } from "zod/v4/locales";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+const signupSchema = z
+  .object({
+    name: z.string().min(1, "Name is required"),
+    email: z.email("Email is required"),
+    password: z.string().min(8, "Password must be atleast 8 characters"),
+    confirmPassword: z.string().min(1, "Confirm Password is required"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    path: ["confirmPassword"],
+    message: "Password does not match",
+  });
 
 const Signup = () => {
   const navigate = useNavigate();
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors },
-    trigger,
-  } = useForm({ mode: "onChange" });
-
-  const password = watch("password");
-  const confirmPassword = watch("confirmPassword")
-  useEffect(()=>{
-    if(confirmPassword){
-        trigger("confirmPassword")
-    }
-  }, [password, confirmPassword, trigger])
+  } = useForm({ resolver: zodResolver(signupSchema) });
   const onSubmit = (data) => {
     navigate("/login");
   };
@@ -37,23 +40,17 @@ const Signup = () => {
         <div className="signupInput">
           <input
             className={errors.name ? "inputError" : "inputValid"}
-            placeholder={errors.name ? errors.name.message : "Enter name"}
+            placeholder={"Enter name"}
             defaultValue=""
-            {...register("name", { required: "Name is required" })}
+            {...register("name")}
           />
           {errors.name && <p style={{ color: "red" }}>{errors.name.message}</p>}
 
           <input
             className={errors.email ? "inputError" : "inputValid"}
-            placeholder={errors.email ? errors.email.message : "Enter email"}
+            placeholder={"Enter email"}
             defaultValue=""
-            {...register("email", {
-              required: "Email is required",
-              pattern: {
-                value: /^\S+@\S+\.\S+$/,
-                message: "Invalid email format",
-              },
-            })}
+            {...register("email")}
           />
           {errors.email && (
             <p style={{ color: "red" }}>{errors.email.message}</p>
@@ -61,27 +58,18 @@ const Signup = () => {
 
           <input
             className={errors.password ? "inputError" : "inputValid"}
-            placeholder={
-              errors.password ? errors.password.message : "Enter password"
-            }
+            placeholder={"Enter password"}
             defaultValue=""
             type="password"
-            {...register("password", { required: "This field is required" })}
+            {...register("password")}
           />
+          {errors.password && (<p style={{ color: "red" }}>{errors.password.message}</p>)}
           <input
             className={errors.confirmPassword ? "inputError" : "inputValid"}
-            placeholder={
-              errors.confirmPassword
-                ? errors.confirmPassword.message
-                : "Confirm password"
-            }
+            placeholder={"Confirm password"}
             defaultValue=""
             type="password"
-            {...register("confirmPassword", {
-              required: "This field is required",
-              validate: (value) =>
-                value === password || "Password does not match",
-            })}
+            {...register("confirmPassword")}
           />
           {errors.confirmPassword && (
             <p style={{ color: "red" }}>{errors.confirmPassword.message}</p>

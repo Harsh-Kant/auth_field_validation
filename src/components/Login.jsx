@@ -1,15 +1,20 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+const loginSchema = z.object({
+    email: z.email("Email is required"),
+    password: z.string().min(1, "Password is required")
+})
 
 const Login = () => {
     const {
         register,
         handleSubmit,
-        watch,
-        formState: {errors},
-    } = useForm();
+        formState: {errors}
+    } = useForm({resolver:zodResolver(loginSchema)})
     const onSubmit = (data) => console.log(data)
-    console.log(watch("email", "password"))
 
   return (
     <form className="signupDiv" onSubmit={handleSubmit(onSubmit)}>
@@ -20,17 +25,19 @@ const Login = () => {
         </div>
         <div className="signupInput">
           <input className={errors.email ? "inputError" : "inputValid"}
-            placeholder={errors.email?"This field is required":"Enter email"}
+            placeholder={errors.email?errors.email.message:"Enter email"}
             defaultValue=""
-            {...register("email", { required: true })}
+            {...register("email")}
           />
+          {errors.email&&(<p style={{color:"red"}}>{errors.email.message}</p>)}
 
           <input className={errors.password ? "inputError" : "inputValid"}
-            placeholder={errors.password?"This field is required":"Enter password"}
+            placeholder={errors.password?errors.password.message:"Enter password"}
             defaultValue=""
             type="password"
-            {...register("password", { required: true })}
+            {...register("password")}
           />
+          {errors.password&&(<p style={{color:"red"}}>{errors.password.message}</p>)}
         </div>
       </div>
       <input className="signupFormInput" type="submit" />
