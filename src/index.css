@@ -1,0 +1,123 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(24, 26, 23);
+  }
+.signupDiv{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+}
+.signup{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.signupInput{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+.inputValid{
+    padding: 5px;
+    margin: 10px;
+    width: 50vh;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border: none;
+}
+.signupLabel{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    justify-content: center;
+    padding: 40px;
+}
+.signupLabel label{
+    padding:  5px;
+    margin: 10px;
+    width:30vh;
+    text-align: end;
+    color: azure;
+}
+.signupFormInput{
+    padding: 20px 40px;
+    border: none;
+    border-radius: 20px;
+    font-size: large;
+    font-weight: 700;
+    cursor: pointer;
+}
+.signupFormInput:hover{
+    color: rgb(24, 26, 23);
+    background-color: rgb(101, 201, 50);
+    
+}
+.inputError{
+    padding: 5px;
+    margin: 10px;
+    width: 50vh;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: red;
+    
+}
+.inputError::placeholder{
+    color: red;
+    font-weight: 100;
+}
+.authDiv{
+    display: flex;
+    flex-direction: column;
+    background-color: transparent;
+    align-items: center;
+    padding: 20px;
+    background-color: rgb(55, 57, 54);
+    border-radius: 20px;
+}
+.authToggle{
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 40px;
+    background-color: rgb(55, 57, 54);
+    padding: 10px;
+}
+.authToggle button{
+    padding: 20px;
+    width: 40vh;
+    color: white;
+    background-color: rgb(55, 57, 54);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 5px rgba(246, 240, 240, 0.6)
+}
+.authToggle button:hover{
+    cursor: pointer;
+    padding: 20px;
+    width: 40vh;
+    font-weight: 700;
+    color: rgb(17, 6, 6);
+    background-color: rgb(162, 221, 133);
+    border: none;
+    box-shadow: 0 0 10px 5px rgba(163, 223, 188, 0.6)
+}
