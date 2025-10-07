@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import InputField from "./InputField";
 
 const signupSchema = z
   .object({
@@ -24,6 +25,7 @@ const Signup = () => {
     formState: { errors },
   } = useForm({ resolver: zodResolver(signupSchema) });
   const onSubmit = (data) => {
+    console.log(data)
     navigate("/login");
   };
   //   console.log(watch(["name", "email", "password", "confirmPassword"]));
@@ -33,47 +35,39 @@ const Signup = () => {
       <div className="signup">
         <div className="signupLabel">
           <label htmlFor="">Name</label>
+          <span className="errorSpan">{errors?.message || "\u00A0"}</span>
           <label htmlFor="">Email</label>
+          <span className="errorSpan">{errors?.message || "\u00A0"}</span>
           <label htmlFor="">Password</label>
+          <span className="errorSpan">{errors?.message || "\u00A0"}</span>
           <label htmlFor="">Confirm password</label>
+          <span className="errorSpan">{errors?.message || "\u00A0"}</span>
         </div>
         <div className="signupInput">
-          <input
-            className={errors.name ? "inputError" : "inputValid"}
-            placeholder={"Enter name"}
-            defaultValue=""
+          <InputField
+            placeholder="Enter name"
+            type="text"
+            errors={errors.name}
             {...register("name")}
           />
-          {errors.name && <p style={{ color: "red" }}>{errors.name.message}</p>}
-
-          <input
-            className={errors.email ? "inputError" : "inputValid"}
-            placeholder={"Enter email"}
-            defaultValue=""
+          <InputField
+            placeholder="Enter email"
+            type="email"
+            errors={errors.email}
             {...register("email")}
           />
-          {errors.email && (
-            <p style={{ color: "red" }}>{errors.email.message}</p>
-          )}
-
-          <input
-            className={errors.password ? "inputError" : "inputValid"}
-            placeholder={"Enter password"}
-            defaultValue=""
+          <InputField
+            placeholder="Enter password"
             type="password"
+            errors={errors.password}
             {...register("password")}
           />
-          {errors.password && (<p style={{ color: "red" }}>{errors.password.message}</p>)}
-          <input
-            className={errors.confirmPassword ? "inputError" : "inputValid"}
-            placeholder={"Confirm password"}
-            defaultValue=""
+          <InputField
+            placeholder="Confirm password"
             type="password"
+            errors={errors.confirmPassword}
             {...register("confirmPassword")}
           />
-          {errors.confirmPassword && (
-            <p style={{ color: "red" }}>{errors.confirmPassword.message}</p>
-          )}
         </div>
       </div>
       <input className="signupFormInput" type="submit" />
